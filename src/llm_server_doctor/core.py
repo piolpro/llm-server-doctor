@@ -30,7 +30,8 @@ def check_models(base_url, timeout=10):
     if not result["ok"]:
         findings.append(finding("LSD001", "error", "GET /models failed: {}".format(result.get("error") or result.get("status")), "Confirm the server is running and the /v1 base URL is correct."))
     else:
-        data = result["json"].get("data")
+        body = result["json"]
+        data = body.get("data") if isinstance(body, dict) else None
         if not isinstance(data, list):
             findings.append(finding("LSD002", "error", "/models response does not contain a data array", "Use an OpenAI-compatible model listing shape."))
         else:
